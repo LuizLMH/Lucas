@@ -36,8 +36,8 @@ if (!isset($_SESSION["nome"])) {
     <h1>Cadastrar Aluno</h1>
     <div class="topo">
         <p>Preencha os dados para realizar um novo cadastro</p>
-        <p>Dados do Aluno</p>
     </div>
+    <p>Informações do Aluno</p>
     <div class="tudo">
         <div class="formG">
             <form action="InserirAluno.php" method="post">

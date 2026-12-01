@@ -93,8 +93,8 @@ if (!isset($_SESSION["nome"])) {
             <div class="noticias">
                 <h1 id="titulo">Próximas Aulas</h1>
                 <?php
-                    $sql = "SELECT * FROM turma;";
-                    $resultado = mysqli_query($conexao, $sql);
+                $sql = "SELECT * FROM turma;";
+                $resultado = mysqli_query($conexao, $sql);
                 if (mysqli_num_rows($resultado) > 0) {
                     while ($nomeT = mysqli_fetch_array($resultado)) {
                 ?>
@@ -114,16 +114,29 @@ if (!isset($_SESSION["nome"])) {
                 }
 
 ?>
-<div class="ani">
 <?php
-echo "<h1 id='breve'>Disponível nas próximas atualizações</h1>";
+$sql = "SELECT aluno.nomeCompleto, aluno.dataNascimento, turma.nomeT FROM aluno, turma WHERE aluno.idturma = turma.idTurma;";
+$resultado = mysqli_query($conexao, $sql);
+if (mysqli_num_rows($resultado) > 0) {
 ?>
-    <h1 id="aniT">Próximos Aniversários</h1>
-    <div class="ani1">
-        <h1>Nome do Aluno</h1>
-        <p>Data de Aniversário</p>
+        <h1 id="aniversario">Próximos Aniversários</h1>
+    <div class="ani">
+        <?php
+        while ($aluno = mysqli_fetch_array($resultado)) {
+
+        ?>
+            <div class="ani1">
+                <h1 id="aniT"><?php echo $aluno['nomeT']; ?></h1>
+                <h1><?php echo $aluno['nomeCompleto'];  ?></h1>
+                <p><?php echo $aluno['dataNascimento'];  ?></p>
+            </div>
+
+    <?php
+        }
+    }
+    ?>
     </div>
-</div>
+
 </body>
 
 </html>
