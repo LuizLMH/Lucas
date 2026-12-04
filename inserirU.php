@@ -78,7 +78,7 @@ if (mysqli_num_rows($resultado) > 0) {
         </div>
 
     <?php } else {
-    header("refresh:200;url=acesso.php");
+    header("refresh:2;url=acesso.php");
          ?>
 
         <p>Usuário já existente. Retornando ao cadastro...</p>
